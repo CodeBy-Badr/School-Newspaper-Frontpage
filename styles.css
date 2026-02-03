@@ -1,0 +1,415 @@
+/* ================================
+   STYLES GLOBAUX
+   ================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #1a3a52;
+    --secondary-color: #d4464a;
+    --accent-color: #f0ad4e;
+    --text-color: #333;
+    --border-color: #ddd;
+    --light-bg: #f9f9f9;
+}
+
+body {
+    font-family: 'Georgia', 'Serif', serif;
+    color: var(--text-color);
+    background-color: #fff;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ================================
+   EN-TÊTE DU JOURNAL
+   ================================ */
+
+.journal-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #2d5a73 100%);
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--secondary-color);
+}
+
+.journal-title {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.journal-subtitle {
+    font-size: 1.3rem;
+    font-weight: 300;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.publication-info {
+    font-size: 0.95rem;
+    opacity: 0.9;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 15px;
+}
+
+/* ================================
+   AFFICHE PRINCIPALE / POSTER
+   ================================ */
+
+.main-poster {
+    background: linear-gradient(135deg, var(--accent-color) 0%, #e89923 100%);
+    padding: 40px 20px;
+    margin: 20px;
+    border-radius: 8px;
+    border: 3px solid var(--secondary-color);
+    color: white;
+}
+
+.poster-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.poster-text {
+    font-size: 1.3rem;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+.poster-details {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 20px;
+    border-radius: 5px;
+    border-left: 4px solid white;
+}
+
+.poster-details p {
+    margin: 8px 0;
+    font-size: 1.1rem;
+}
+
+/* ================================
+   DISPOSITION EN GRILLE
+   ================================ */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    padding: 30px;
+}
+
+@media (max-width: 768px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================================
+   CONTENU PRINCIPAL
+   ================================ */
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* ================================
+   ARTICLES (ÉDITORIAL, FAIT DIVERS)
+   ================================ */
+
+article {
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--light-bg);
+    transition: all 0.3s ease;
+}
+
+article:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.article-header {
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 15px 20px;
+    border-bottom: 3px solid var(--accent-color);
+}
+
+.article-header h2 {
+    font-size: 1.5rem;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.article-content {
+    padding: 25px;
+}
+
+.article-content h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+
+.article-content p {
+    margin-bottom: 15px;
+    text-align: justify;
+    line-height: 1.8;
+}
+
+/* ================================
+   ÉDITORIAL
+   ================================ */
+
+.editorial {
+    background-color: #fafafa;
+}
+
+.editorial-author {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+    margin-top: 20px;
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 15px;
+}
+
+/* ================================
+   FAIT DIVERS
+   ================================ */
+
+.news-highlight {
+    background: linear-gradient(to right, rgba(212, 70, 74, 0.1), transparent);
+    border-left: 4px solid var(--secondary-color);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 4px;
+}
+
+.news-highlight p {
+    margin: 8px 0;
+    font-weight: 500;
+}
+
+.page-indicator {
+    background-color: var(--light-bg);
+    padding: 15px;
+    margin-top: 20px;
+    border-top: 2px dashed var(--border-color);
+    text-align: right;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+/* ================================
+   BARRE LATÉRALE (INTERVIEWS)
+   ================================ */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ================================
+   INTERVIEWS
+   ================================ */
+
+.interview {
+    background-color: #f0f8ff;
+    border: 2px solid #4a90e2;
+}
+
+.interview .article-header {
+    background: linear-gradient(to right, #4a90e2, #357abd);
+}
+
+.interview .article-content h4 {
+    color: #4a90e2;
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.interview-role {
+    color: #666;
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+.qa {
+    background: white;
+    padding: 12px 15px;
+    margin-bottom: 12px;
+    border-left: 3px solid #4a90e2;
+    border-radius: 3px;
+}
+
+.qa p {
+    margin: 5px 0;
+}
+
+.qa p strong {
+    color: #4a90e2;
+}
+
+/* ================================
+   PIED DE PAGE
+   ================================ */
+
+.journal-footer {
+    background: var(--primary-color);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-top: 5px solid var(--secondary-color);
+    margin-top: 30px;
+}
+
+.footer-content p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+}
+
+/* ================================
+   ANIMATIONS ET EFFETS
+   ================================ */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+article {
+    animation: slideIn 0.6s ease-out;
+}
+
+/* ================================
+   IMPRESSION
+   ================================ */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .container {
+        box-shadow: none;
+        max-width: 100%;
+    }
+
+    article {
+        page-break-inside: avoid;
+    }
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+   ================================ */
+
+@media (max-width: 1024px) {
+    .content-grid {
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .journal-title {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .journal-title {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+    }
+
+    .journal-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .main-poster {
+        padding: 30px 15px;
+        margin: 15px 10px;
+    }
+
+    .poster-content h2 {
+        font-size: 2rem;
+    }
+
+    .poster-text {
+        font-size: 1.1rem;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .article-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .article-content h3 {
+        font-size: 1.3rem;
+    }
+
+    .article-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .journal-title {
+        font-size: 2rem;
+    }
+
+    .journal-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .main-poster {
+        padding: 20px 10px;
+        margin: 10px;
+    }
+
+    .poster-content h2 {
+        font-size: 1.5rem;
+    }
+
+    .content-grid {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .article-content {
+        padding: 15px;
+    }
+}
